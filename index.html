@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tubulopatias — Avaliação Interativa</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===================== TELA DE LOGIN ===================== -->
+  <section id="screen-login" class="screen active">
+    <div class="login-wrap">
+      <div class="app-header-badge">Especialização em Nefrologia Pediátrica</div>
+      <div class="logo-title-row">
+        <svg class="kidney-logo" viewBox="-16 -10 132 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M27,58 Q8,64 4,80" fill="none" stroke="#e8998d" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="3" cy="82" r="6" fill="#e8998d" stroke="#c9695c" stroke-width="2"/>
+          <path d="M89,48 Q108,40 106,20" fill="none" stroke="#e8998d" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="107" cy="17" r="6" fill="#e8998d" stroke="#c9695c" stroke-width="2"/>
+          <path d="M52,6 C74,6 92,24 92,48 C92,74 72,94 48,94 C34,94 23,84 25,70 C26,61 34,58 34,50 C34,42 26,39 25,30 C23,16 34,6 52,6 Z" fill="#e8998d" stroke="#c9695c" stroke-width="3"/>
+          <circle cx="58" cy="44" r="4.5" fill="#3a2b28"/>
+          <circle cx="76" cy="44" r="4.5" fill="#3a2b28"/>
+          <circle cx="55" cy="58" r="5" fill="#f4b6ac" opacity="0.7"/>
+          <circle cx="79" cy="58" r="5" fill="#f4b6ac" opacity="0.7"/>
+          <path d="M60,60 Q67,68 76,60" fill="none" stroke="#3a2b28" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h1>Tubulopatias Hereditárias</h1>
+      </div>
+      <p class="subtitle">Avaliação interativa em cards — material da Dra. Lolo</p>
+      <form id="login-form" class="login-form">
+        <label for="login-name">Como podemos te chamar?</label>
+        <input type="text" id="login-name" placeholder="Digite seu nome" autocomplete="name" maxlength="40" required>
+        <button type="submit" class="btn-start">Entrar</button>
+      </form>
+      <p class="login-hint">Seu nome fica salvo apenas neste navegador, para guardar seu histórico de resultados.</p>
+    </div>
+  </section>
+
+  <!-- ===================== TELA INICIAL ===================== -->
+  <section id="screen-home" class="screen">
+    <header class="app-header">
+      <div class="app-header-badge">Especialização em Nefrologia Pediátrica</div>
+      <div class="logo-title-row">
+        <svg class="kidney-logo" viewBox="-16 -10 132 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M27,58 Q8,64 4,80" fill="none" stroke="#e8998d" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="3" cy="82" r="6" fill="#e8998d" stroke="#c9695c" stroke-width="2"/>
+          <path d="M89,48 Q108,40 106,20" fill="none" stroke="#e8998d" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="107" cy="17" r="6" fill="#e8998d" stroke="#c9695c" stroke-width="2"/>
+          <path d="M52,6 C74,6 92,24 92,48 C92,74 72,94 48,94 C34,94 23,84 25,70 C26,61 34,58 34,50 C34,42 26,39 25,30 C23,16 34,6 52,6 Z" fill="#e8998d" stroke="#c9695c" stroke-width="3"/>
+          <circle cx="58" cy="44" r="4.5" fill="#3a2b28"/>
+          <circle cx="76" cy="44" r="4.5" fill="#3a2b28"/>
+          <circle cx="55" cy="58" r="5" fill="#f4b6ac" opacity="0.7"/>
+          <circle cx="79" cy="58" r="5" fill="#f4b6ac" opacity="0.7"/>
+          <path d="M60,60 Q67,68 76,60" fill="none" stroke="#3a2b28" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <h1>Tubulopatias Hereditárias</h1>
+      </div>
+      <p class="subtitle" id="home-greeting">Avaliação interativa em cards — material da Dra. Lolo</p>
+      <button class="btn-switch-user" id="btn-switch-user">Trocar usuário</button>
+    </header>
+
+    <div class="modules-grid">
+      <article class="module-card" data-module="1">
+        <div class="module-level level-1">Módulo 1</div>
+        <h2>Básico</h2>
+        <p>Fisiologia dos segmentos do néfron, transportadores principais, herança genética clássica e equilíbrio hidroeletrolítico.</p>
+        <div class="module-meta">
+          <span>50 questões no banco</span>
+          <span>15 por sessão</span>
+        </div>
+        <div class="module-best" data-best-for="1"></div>
+        <button class="btn-start" data-start-module="1">Iniciar sessão</button>
+      </article>
+
+      <article class="module-card" data-module="2">
+        <div class="module-level level-2">Módulo 2</div>
+        <h2>Intermediário</h2>
+        <p>Diagnósticos diferenciais bioquímicos, interpretação laboratorial e manifestações clínicas multissistêmicas.</p>
+        <div class="module-meta">
+          <span>50 questões no banco</span>
+          <span>15 por sessão</span>
+        </div>
+        <div class="module-best" data-best-for="2"></div>
+        <button class="btn-start" data-start-module="2">Iniciar sessão</button>
+      </article>
+
+      <article class="module-card" data-module="3">
+        <div class="module-level level-3">Módulo 3</div>
+        <h2>Avançado</h2>
+        <p>Casos clínicos complexos, biologia molecular, correlações genótipo-fenótipo raras e fronteiras terapêuticas.</p>
+        <div class="module-meta">
+          <span>50 questões no banco</span>
+          <span>15 por sessão</span>
+        </div>
+        <div class="module-best" data-best-for="3"></div>
+        <button class="btn-start" data-start-module="3">Iniciar sessão</button>
+      </article>
+    </div>
+
+    <footer class="app-footer">A cada tentativa, 15 questões são sorteadas aleatoriamente entre as 50 disponíveis no módulo.</footer>
+  </section>
+
+  <!-- ===================== TELA DA SESSÃO (CARDS) ===================== -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-topbar">
+      <button class="btn-quit" id="btn-quit">← Sair</button>
+      <div class="quiz-progress">
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" id="progress-fill"></div></div>
+        <span id="progress-label">Questão 1 de 15</span>
+      </div>
+      <div class="quiz-score" id="quiz-score-live">0 acertos</div>
+    </div>
+
+    <div class="card-stage">
+      <div class="question-card" id="question-card">
+        <div class="card-topic" id="card-topic">Tópico</div>
+        <h2 class="card-question" id="card-question">Texto da questão</h2>
+        <div class="card-options" id="card-options"></div>
+        <div class="card-feedback" id="card-feedback"></div>
+      </div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="btn-next" id="btn-next" disabled>Próxima questão →</button>
+    </div>
+  </section>
+
+  <!-- ===================== TELA DE RESUMO ===================== -->
+  <section id="screen-summary" class="screen">
+    <div class="summary-wrap">
+      <div class="summary-hero">
+        <div class="summary-ring" id="summary-ring">
+          <span id="summary-score-text">0/15</span>
+        </div>
+        <h2 id="summary-title">Sessão concluída!</h2>
+        <p id="summary-subtitle" class="subtitle"></p>
+      </div>
+
+      <div class="summary-topics">
+        <h3>Desempenho por tópico</h3>
+        <div id="topics-list"></div>
+      </div>
+
+      <div class="summary-highlights">
+        <div class="highlight-box highlight-good">
+          <h4>Pontos fortes</h4>
+          <ul id="topics-strong"></ul>
+        </div>
+        <div class="highlight-box highlight-weak">
+          <h4>Para revisar</h4>
+          <ul id="topics-weak"></ul>
+        </div>
+      </div>
+
+      <div class="summary-review">
+        <h3>Revisão comentada das questões</h3>
+        <div id="review-list"></div>
+      </div>
+
+      <div class="summary-actions">
+        <button class="btn-secondary" id="btn-back-home">Escolher outro módulo</button>
+        <button class="btn-start" id="btn-retry">Refazer módulo (novas questões)</button>
+      </div>
+
+      <div class="survey-box" id="survey-box">
+        <h3>Pesquisa de satisfação</h3>
+        <p class="survey-question">Mereço que a Dra. Lolo (mais gata entre Dras, com todo respeito) me dê uma chance?</p>
+        <div class="survey-choices">
+          <button type="button" class="survey-choice" data-survey-choice="sim">Sim</button>
+          <button type="button" class="survey-choice" data-survey-choice="nao">Não</button>
+        </div>
+        <div class="survey-form-stack">
+          <textarea id="survey-comment" class="survey-textarea" rows="3" placeholder="Quer deixar um comentário? (opcional)"></textarea>
+          <button type="button" class="btn-start" id="btn-survey-submit">Enviar resposta</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

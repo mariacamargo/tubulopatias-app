@@ -1,0 +1,21 @@
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("Dados");
+  if (!sheet) {
+    sheet = ss.insertSheet("Dados");
+    sheet.appendRow(["Data/Hora", "Tipo", "Nome", "Módulo", "Pontuação", "Total", "Resposta Pesquisa", "Comentário"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    new Date(),
+    data.type || "",
+    data.name || "",
+    data.module || "",
+    data.score || "",
+    data.total || "",
+    data.surveyChoice || "",
+    data.surveyComment || ""
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
