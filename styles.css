@@ -73,8 +73,8 @@ body {
   margin-bottom: 8px;
 }
 .kidney-logo {
-  width: 60px;
-  height: 54px;
+  width: 58px;
+  height: 62px;
   flex-shrink: 0;
 }
 .app-header .subtitle {
@@ -550,6 +550,24 @@ body {
   font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
+}
+
+.credits-footer {
+  text-align: center;
+  margin-top: 32px;
+  padding-top: 10px;
+}
+.credits-main {
+  margin: 0 0 4px;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--purple-600);
+}
+.credits-sub {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6b7799;
 }
 
 @media (max-width: 600px) {
