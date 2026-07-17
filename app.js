@@ -7,8 +7,8 @@
   const SCORES_PREFIX = "tubulopatias_best_scores::";
 
   // Cole aqui a URL do seu Google Apps Script (Web App) para acompanhar quem usa o
-  // app e as respostas da pesquisa numa Planilha Google. Enquanto estiver vazia,
-  // nada é enviado e o app funciona normalmente (só local, como antes).
+  // app numa Planilha Google. Enquanto estiver vazia, nada é enviado e o app
+  // funciona normalmente (só local, como antes).
   const SHEET_WEBHOOK_URL = "";
 
   function sendToSheet(payload) {
@@ -233,7 +233,6 @@
       total: state.questions.length,
     });
     renderSummary();
-    resetSurvey();
     showScreen("summary");
   }
 
@@ -323,50 +322,6 @@
       `;
       reviewEl.appendChild(row);
     });
-  }
-
-  // ---------------- Pesquisa de satisfação ----------------
-
-  let surveyChoice = null;
-
-  document.querySelectorAll("[data-survey-choice]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      surveyChoice = btn.getAttribute("data-survey-choice");
-      document.querySelectorAll(".survey-choice").forEach((b) => b.classList.remove("selected"));
-      btn.classList.add("selected");
-    });
-  });
-
-  document.getElementById("btn-survey-submit").addEventListener("click", () => {
-    const submitBtn = document.getElementById("btn-survey-submit");
-    if (!surveyChoice) {
-      submitBtn.textContent = "Escolha Sim ou Não antes de enviar";
-      return;
-    }
-    submitBtn.textContent = "Resposta enviada ✓";
-    submitBtn.disabled = true;
-    document.querySelectorAll(".survey-choice").forEach((b) => (b.disabled = true));
-    const commentEl = document.getElementById("survey-comment");
-    sendToSheet({
-      type: "survey",
-      name: currentUser,
-      surveyChoice,
-      surveyComment: commentEl.value.trim(),
-    });
-    commentEl.disabled = true;
-  });
-
-  function resetSurvey() {
-    surveyChoice = null;
-    document.querySelectorAll(".survey-choice").forEach((b) => {
-      b.classList.remove("selected");
-      b.disabled = false;
-    });
-    document.getElementById("survey-comment").value = "";
-    document.getElementById("survey-comment").disabled = false;
-    const submitBtn = document.getElementById("btn-survey-submit");
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Enviar resposta";
   }
 
   // ---------------- Eventos ----------------
