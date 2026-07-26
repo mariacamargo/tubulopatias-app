@@ -50,6 +50,17 @@
     return a;
   }
 
+  // Embaralha a ordem das alternativas de uma questão, ajustando o índice da
+  // resposta certa de acordo. Evita que a correta fique sempre na mesma posição.
+  function shuffleOptions(question) {
+    const order = shuffle([0, 1, 2, 3]);
+    return {
+      ...question,
+      options: order.map((i) => question.options[i]),
+      correct: order.indexOf(question.correct),
+    };
+  }
+
   // ---------------- Usuário / login ----------------
 
   function getSavedUser() {
@@ -114,7 +125,7 @@
 
   function startSession(moduleNum) {
     const pool = QUESTIONS.filter((q) => q.module === moduleNum);
-    const picked = shuffle(pool).slice(0, QUESTIONS_PER_SESSION);
+    const picked = shuffle(pool).slice(0, QUESTIONS_PER_SESSION).map(shuffleOptions);
 
     state = {
       moduleNum,
