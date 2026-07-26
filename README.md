@@ -14,8 +14,6 @@ Este app tem como objetivo centralizar e apresentar de forma clara e acessível 
 
 ## Conteúdo abordado
 
-> Ajuste esta lista de acordo com as tubulopatias efetivamente incluídas no app.
-
 - Síndrome de Fanconi
 - Acidose Tubular Renal (tipos I, II e IV)
 - Síndrome de Bartter
